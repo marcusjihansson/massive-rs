@@ -1,0 +1,63 @@
+[package]
+name = "massive-sdk"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Rust SDK for the Massive.com REST API"
+authors.workspace = true
+homepage.workspace = true
+readme = "README.md"
+documentation = "https://github.com/marcusjihansson/massive-rs"
+exclude = [".env", "tests/fixtures/**", ".github/**"]
+keywords = ["massive", "finance", "market-data", "stocks", "crypto"]
+categories = ["api-bindings", "finance", "web-programming"]
+
+[features]
+default = ["stocks", "options", "futures", "crypto", "forex", "indices", "economy"]
+stocks = []
+options = []
+futures = []
+crypto = []
+forex = []
+indices = []
+economy = []
+# Enable all asset classes at once.
+full = ["stocks", "options", "futures", "crypto", "forex", "indices", "economy"]
+# Optional retry layer for transient failures (HTTP 429 / 5xx). Off by default
+# so request behavior stays predictable unless explicitly opted in.
+retry = []
+# Reserved for optional high-precision decimal modeling of prices/amounts.
+decimal = []
+
+[dependencies]
+# The SDK is async but does not run its own runtime — callers provide one.
+# `time` powers the optional retry backoff; `rt`/`macros` are needed by the
+# `#[tokio::test]` integration tests.
+tokio = { version = "1", features = ["rt", "macros", "time"] }
+
+reqwest = { version = "0.12", features = [
+    "json",
+    "gzip",
+    "brotli",
+    "deflate",
+    "rustls-tls",
+] }
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+chrono = { version = "0.4", default-features = false, features = ["serde", "clock"] }
+
+thiserror = "2"
+
+urlencoding = "2"
+
+# Structured, span-correlated logging. The SDK emits spans/events; the binary
+# installs the subscriber.
+tracing = { version = "0.1", features = ["attributes"] }
+
+[dev-dependencies]
+wiremock = "0.6"
+tokio-test = "0.4"

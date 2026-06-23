@@ -1,0 +1,20 @@
+[workspace]
+resolver = "2"
+members = ["crates/massive-sdk", "crates/massive-cli"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT"
+repository = "https://github.com/marcusjihansson/massive-rs"
+homepage = "https://massive.com"
+authors = ["Marcus Johansson"]
+
+[workspace.dependencies]
+# Shared versions kept in sync across the two crates.
+tokio = { version = "1", features = ["full"] }
+
+[profile.release]
+lto = true
+codegen-units = 1

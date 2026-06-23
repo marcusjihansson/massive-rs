@@ -1,0 +1,45 @@
+[package]
+name = "massive-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "CLI and TUI for the Massive.com financial data API"
+authors.workspace = true
+homepage.workspace = true
+readme = "README.md"
+keywords = ["massive", "finance", "market-data", "stocks", "crypto"]
+categories = ["command-line-utilities", "finance"]
+
+[features]
+default = ["full-sdk"]
+# Enable every SDK asset class. The CLI's dispatch covers all asset commands,
+# so it is built against the full SDK by default.
+full-sdk = ["massive-sdk/full"]
+
+[dependencies]
+massive-sdk = { path = "../massive-sdk", version = "0.1.0", default-features = false }
+
+# The binary owns the runtime.
+tokio = { workspace = true }
+
+clap = { version = "4", features = ["derive"] }
+clap_complete = "4"
+
+ratatui = "0.29"
+crossterm = "0.28"
+comfy-table = "7"
+
+dotenvy = "0.15"
+
+# Installs the `tracing` subscriber driven by -v / RUST_LOG.
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Serialization for --output json|csv formatting (models already derive Serialize in the SDK).
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+csv = "1"
+
+[dev-dependencies]
+wiremock = "0.6"

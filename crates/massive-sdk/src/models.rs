@@ -1,0 +1,10 @@
+pub mod alternative;
+pub mod common;
+pub mod crypto;
+pub mod economy;
+pub mod forex;
+pub mod futures;
+pub mod indices;
+pub mod options;
+pub mod partners;
+pub mod stocks;

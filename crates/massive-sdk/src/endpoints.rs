@@ -1,0 +1,9 @@
+pub mod alternative;
+pub mod crypto;
+pub mod economic_indicators;
+pub mod forex;
+pub mod futures;
+pub mod indices;
+pub mod options;
+pub mod partners;
+pub mod stocks;
